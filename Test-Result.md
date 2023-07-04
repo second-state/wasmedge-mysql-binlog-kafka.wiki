@@ -225,16 +225,20 @@ docker compose -f docker-compose.yml up
 #### Use Docker Compose
 
 ```bash
-git clone https://github.com/second-state/wasmedge-mysql-binlog-kafka.git -b 38467c00c09930df5c576d9e3df87a40c86240c8
-cd wasmedge-mysql-binlog-kafka/note
+git clone https://github.com/second-state/wasmedge-mysql-binlog-kafka.git
+cd wasmedge-mysql-binlog-kafka
+git checkout 38467c00c09930df5c576d9e3df87a40c86240c8
+cd note
 docker compose -f wasmedge.yml up
 ```
 
 #### Use WasmEdge Cli
 
 ```bash
-git clone https://github.com/second-state/wasmedge-mysql-binlog-kafka.git -b 38467c00c09930df5c576d9e3df87a40c86240c8
-cd wasmedge-mysql-binlog-kafka/note
+git clone https://github.com/second-state/wasmedge-mysql-binlog-kafka.git
+cd wasmedge-mysql-binlog-kafka
+git checkout 38467c00c09930df5c576d9e3df87a40c86240c8
+cd note
 wasmedge --env "SLEEP_TIME=1000" --env "SQL_USERNAME=root" --env "SQL_PASSWORD=password" --env "SQL_PORT=3306" --env "SQL_HOSTNAME=localhost" --env "SQL_DATABASE=mysql" --env "KAFKA_URL=localhost:9092" mysql-binlog-kafka.wasm
 ```
 
@@ -253,8 +257,10 @@ eksctl create cluster -f note/eks-cluster.yml
 Start services & binlog wasm:
 
 ```bash
-git clone https://github.com/second-state/wasmedge-mysql-binlog-kafka.git -b 38467c00c09930df5c576d9e3df87a40c86240c8
-cd wasmedge-mysql-binlog-kafka/note
+git clone https://github.com/second-state/wasmedge-mysql-binlog-kafka.git
+cd wasmedge-mysql-binlog-kafka
+git checkout 38467c00c09930df5c576d9e3df87a40c86240c8
+cd note
 helm repo add kwasm-ss https://second-state.github.io/kwasm-operator
 helm install -n kwasm --create-namespace kwasm-operator kwasm-ss/kwasm-operator
 kubectl annotate node --all kwasm.sh/kwasm-node=true
@@ -288,8 +294,10 @@ wasmedge --env "DATABASE_URL=mysql://root:password@127.0.0.1:3306/mysql" sql-com
 #### Use kubernetes
 
 ```bash
-git clone https://github.com/second-state/wasmedge-mysql-binlog-kafka.git -b 38467c00c09930df5c576d9e3df87a40c86240c8
-cd wasmedge-mysql-binlog-kafka/note
+git clone https://github.com/second-state/wasmedge-mysql-binlog-kafka.git
+cd wasmedge-mysql-binlog-kafka
+git checkout 38467c00c09930df5c576d9e3df87a40c86240c8
+cd note
 kubectl apply -f kubernetes-binlog-cli-insert.yml
 kubectl logs -f job.batch/insert
 ```
